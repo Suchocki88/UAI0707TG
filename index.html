@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 7.7: Democracy and Information Quality - Teacher's Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        .lesson-info {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .nav-buttons {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.4rem;
+            margin-top: 1rem;
+        }
+        .nav-buttons a {
+            display: block;
+            padding: 0.4rem 0.6rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            transition: background 0.2s;
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+        }
+        .nav-buttons a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .content {
+            padding: 2rem;
+        }
+        .section {
+            margin-bottom: 3rem;
+        }
+        .section h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #667eea;
+        }
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .section h4 {
+            color: #555;
+            font-size: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .highlight-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .highlight-box h4 {
+            color: #1976d2;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .warning-box h4 {
+            color: #e65100;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .tip-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .tip-box h4 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .script-box {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        .script-label {
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-style: normal;
+            text-transform: uppercase;
+        }
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        p {
+            margin-bottom: 1rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        th {
+            background: #667eea;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .answer-key {
+            background: #fce4ec;
+            border-left: 4px solid #e91e63;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .answer-key h4 {
+            color: #c2185b;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .example-box {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin: 1rem 0;
+        }
+        .example-box p {
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+        .timing-table td:first-child {
+            width: 100px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        blockquote {
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        .callout-box {
+            background: #fff8e1;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        .callout-box p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f57c00;
+            margin: 0;
+        }
+        .tier-box {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .tier-box h4 {
+            color: #7b1fa2;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Lesson 7.7: Democracy and Information Quality</h1>
+            <div class="subtitle">Teacher's Guide</div>
+            <span class="lesson-info">Discussion Day | Chapter 7 Capstone | ~50 minutes</span>
+            <nav class="nav-buttons">
+                <a href="#overview">Overview</a>
+                <a href="#preparation">Preparation</a>
+                <a href="#facilitation">Facilitation</a>
+                <a href="#answer-key">Answer Key</a>
+                <a href="#challenges">Challenges</a>
+                <a href="#" onclick="window.print(); return false;" style="background: rgba(255,255,255,0.3);">🖨️ Print</a>
+            </nav>
+        </header>
+
+        <div class="content">
+            <!-- OVERVIEW SECTION -->
+            <section id="overview" class="section">
+                <h2>Lesson Overview</h2>
+
+                <h3>Purpose</h3>
+                <p>This capstone discussion connects media literacy to democratic citizenship. Students examine how information quality affects democratic participation, journalism, and public discourse—and what responsibilities follow. The lesson shifts from "protect yourself from misinformation" to "help maintain information quality for everyone"—from consumer to citizen.</p>
+
+                <h3>Key Concepts</h3>
+                <ul>
+                    <li><strong>Shared reality:</strong> Democracy requires common factual foundation for deliberation</li>
+                    <li><strong>Journalism's democratic function:</strong> Investigating power, informing citizens, creating shared reality</li>
+                    <li><strong>Media ownership:</strong> Concentration raises questions about editorial independence</li>
+                    <li><strong>Campaign finance:</strong> Tension between free expression and political equality</li>
+                    <li><strong>Individual vs. systemic solutions:</strong> Media literacy is necessary but not sufficient</li>
+                    <li><strong>Consumer to citizen:</strong> Taking responsibility for information quality as shared resource</li>
+                </ul>
+
+                <h3>Connection to Chapter 7 Arc</h3>
+                <ul>
+                    <li><strong>7.1:</strong> Framework—AI capabilities and limitations</li>
+                    <li><strong>7.2:</strong> Detection through lyrics</li>
+                    <li><strong>7.3:</strong> Detection through prose</li>
+                    <li><strong>7.4:</strong> Creation—AI as mirror, authentic voice</li>
+                    <li><strong>7.5:</strong> Misinformation ecosystem</li>
+                    <li><strong>7.6:</strong> Verification techniques</li>
+                    <li><strong>7.7 (today):</strong> Democratic citizenship—from consumer to citizen</li>
+                </ul>
+
+                <div class="callout-box">
+                    <p>From consumer to citizen.</p>
+                </div>
+
+                <p>This is the capstone insight. Students have spent the chapter learning skills to protect themselves. Now they consider their responsibility to others—information quality as a shared resource that requires collective maintenance.</p>
+
+                <div class="warning-box">
+                    <h4>A Note on Lesson Length</h4>
+                    <p>This lesson contains substantial material. As with all lessons in this program, you have flexibility to trim or adjust based on your class needs, time constraints, and community context. Not every section needs equal time. Prioritize the discussions that will resonate most with your students, and feel free to assign some content as reading rather than covering it in class. The essential elements are: the shared reality concept, one tiered discussion, the individual vs. systemic framework, and the consumer-to-citizen shift.</p>
+                </div>
+            </section>
+
+            <!-- PREPARATION SECTION -->
+            <section id="preparation" class="section">
+                <h2>Preparation</h2>
+
+                <h3>Before Class</h3>
+                <ul>
+                    <li>Review all three discussion tiers and decide which is appropriate for your class</li>
+                    <li>Consider your community context—campaign finance and media ownership can become politically charged</li>
+                    <li>Familiarize yourself with Citizens United basics (the lesson provides sufficient detail)</li>
+                    <li>Prepare to model the Fact/Value/Policy analytical lens</li>
+                    <li>Consider which sections to prioritize if time is limited</li>
+                </ul>
+
+                <h3>Materials Needed</h3>
+                <ul>
+                    <li>Projector for displaying discussion prompts (optional but helpful)</li>
+                    <li>Student field journals</li>
+                    <li>Timer for managing discussion segments</li>
+                </ul>
+
+                <h3>Room Setup</h3>
+                <p>Flexible seating for both small group and whole-class discussion. Students should be able to see and hear each other.</p>
+
+                <div class="tier-box">
+                    <h4>Choosing a Discussion Tier</h4>
+                    <p><strong>Tier 1 (Information Scenarios):</strong> Two hypothetical scenarios about manipulated video and AI "local news" sites. Concrete and accessible. Good starting point for most classes.</p>
+                    <p><strong>Tier 2 (Systemic Analysis):</strong> Examines how challenges interact—ownership, local journalism collapse, AI content, declining trust. More abstract but still grounded in lesson content.</p>
+                    <p><strong>Tier 3 (Democracy and Money):</strong> Citizens United, campaign finance, tension between free expression and political equality. Most sophisticated and most politically sensitive. Best for mature classes comfortable with value tensions. The lesson explicitly frames it as identifying trade-offs, not "winning."</p>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Time Management Options</h4>
+                    <p>If time is limited, consider these adjustments:</p>
+                    <ul>
+                        <li>Assign Sections E (Journalism) and F (Money in Politics) as pre-reading</li>
+                        <li>Choose one tier only rather than attempting multiple</li>
+                        <li>Condense the Individual vs. Systemic section to the "Key Insight" only</li>
+                        <li>Use the Whole Class Synthesis questions selectively (pick 1-2)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- FACILITATION SECTION -->
+            <section id="facilitation" class="section">
+                <h2>Facilitation Guide</h2>
+
+                <h3>Timing Overview</h3>
+                <table class="timing-table">
+                    <tr>
+                        <th>Time</th>
+                        <th>Section</th>
+                        <th>Activity</th>
+                    </tr>
+                    <tr>
+                        <td>5 min</td>
+                        <td>A-B</td>
+                        <td>Opening: What does democracy require?</td>
+                    </tr>
+                    <tr>
+                        <td>5 min</td>
+                        <td>C-D</td>
+                        <td>Shared reality problem + group discussion</td>
+                    </tr>
+                    <tr>
+                        <td>6 min</td>
+                        <td>E</td>
+                        <td>Journalism's democratic role</td>
+                    </tr>
+                    <tr>
+                        <td>5 min</td>
+                        <td>F</td>
+                        <td>Money in politics</td>
+                    </tr>
+                    <tr>
+                        <td>12 min</td>
+                        <td>G-J</td>
+                        <td>Tiered discussion</td>
+                    </tr>
+                    <tr>
+                        <td>5 min</td>
+                        <td>K</td>
+                        <td>Individual vs. systemic solutions</td>
+                    </tr>
+                    <tr>
+                        <td>5 min</td>
+                        <td>L-M</td>
+                        <td>Your role as citizen + authentic voice connection</td>
+                    </tr>
+                    <tr>
+                        <td>5 min</td>
+                        <td>N</td>
+                        <td>Whole class synthesis</td>
+                    </tr>
+                    <tr>
+                        <td>2 min</td>
+                        <td>O-P</td>
+                        <td>Field journal and looking ahead</td>
+                    </tr>
+                </table>
+
+                <h3>Opening: What Does Democracy Require? (5 minutes)</h3>
+                
+                <div class="script-box">
+                    <div class="script-label">Opening Question</div>
+                    <p>"What does meaningful democratic participation require? You're going to vote, support policies, decide whether officials deserve your support. What do you need to make these decisions well?"</p>
+                </div>
+
+                <p>Guide toward: Access to accurate information. You can't make good decisions based on false information.</p>
+
+                <p>Key framing: "This isn't about which side you're on—it's about whether decisions are being made using reliable information."</p>
+
+                <h3>Shared Reality Problem (5 minutes)</h3>
+                
+                <p>Introduce the concept with the scoreboard analogy: "Shared reality is like agreeing on the scoreboard before arguing about the best strategy."</p>
+
+                <p>Key points:</p>
+                <ul>
+                    <li>Democracy assumes we agree on facts, then debate values and policies</li>
+                    <li>When groups operate with incompatible "facts," deliberation breaks down</li>
+                    <li>Propaganda isn't new, but algorithmic personalization is</li>
+                </ul>
+
+                <p><strong>Group Discussion:</strong> "How is algorithmically personalized misinformation different from traditional propaganda?"</p>
+
+                <div class="highlight-box">
+                    <h4>Guidance: Algorithmically Personalized Misinformation</h4>
+                    <p><strong>The core distinction:</strong> Traditional propaganda broadcasts one message to everyone. Algorithmically personalized misinformation sends different content to different people, tailored to their existing beliefs.</p>
+                    <p>This matters because: (1) It's more effective—confirms what you already think; (2) It's harder to counter—no single claim to debunk; (3) It fragments shared reality into countless micro-realities.</p>
+                    <p><strong>What weaker responses miss:</strong> Treating "personalized" as simply "online" without explaining how targeting changes the dynamic; missing the implication for shared reality.</p>
+                </div>
+
+                <h3>Journalism's Democratic Role (6 minutes)</h3>
+                
+                <p>Cover the four functions: investigating power, informing citizens, creating shared reality, holding institutions accountable.</p>
+
+                <p>Address the tension: "A press controlled by government becomes propaganda. But what about a press controlled by a handful of private owners?"</p>
+
+                <p>Key nuance: "Ownership doesn't automatically determine coverage—but it can shape incentives, priorities, and what gets resourced."</p>
+
+                <p>Current challenges: local journalism collapse, competition with free content, declining trust, AI flooding the zone.</p>
+
+                <h3>Money in Politics (5 minutes)</h3>
+                
+                <p>Frame the tension: "Campaign finance debates pit free expression against political equality."</p>
+
+                <p>Briefly cover Citizens United and SpeechNow.org—what they made possible. The congressional reality—two-year cycles, constant fundraising, donor access.</p>
+
+                <p>The questions: "Does this system support or undermine informed democratic participation? Whose information reaches voters? Whose reality gets amplified?"</p>
+
+                <div class="warning-box">
+                    <h4>Keeping This Non-Partisan</h4>
+                    <p>Present the values tension (free expression vs. political equality) rather than advocating for one position. Both sides in Tier 3 are given fair representation. If students push for your opinion, redirect: "What matters is that you understand the trade-offs each position accepts."</p>
+                </div>
+
+                <h3>Tiered Discussion (12 minutes)</h3>
+                
+                <p>Review discussion norms before beginning:</p>
+                <ul>
+                    <li>Critique ideas, not people</li>
+                    <li>Distinguish facts, values, and predictions</li>
+                    <li>Be ready to explain others' reasoning in your own words</li>
+                    <li>Understand the strongest parts of a position before critiquing</li>
+                </ul>
+
+                <p>Introduce the Fact/Value/Policy lens as an analytical tool.</p>
+
+                <div class="tier-box">
+                    <h4>Tier 1: Information Scenarios (15-20 min if used alone)</h4>
+                    <p>Two concrete scenarios: manipulated video before election, AI "local news" sites. Students discuss democratic harm, responsibility, individual vs. collective action.</p>
+                </div>
+
+                <div class="tier-box">
+                    <h4>Tier 2: Systemic Analysis (20-25 min if used alone)</h4>
+                    <p>How do the challenges interact? Which are more fundamental? What's the difference between individual and systemic solutions? Who implements systemic solutions?</p>
+                </div>
+
+                <div class="tier-box">
+                    <h4>Tier 3: Democracy and Money (25-30 min if used alone)</h4>
+                    <p>Citizens United debate. Key reframe: "Your task isn't to 'win' the debate—it's to identify the values in tension and the trade-offs each position accepts." Best for AP/Honors or mature classes.</p>
+                </div>
+
+                <h3>Individual vs. Systemic Solutions (5 minutes)</h3>
+                
+                <p>Quickly review the three approaches: individual, platform, systemic. Each has strengths and limitations.</p>
+
+                <div class="callout-box">
+                    <p>Media literacy is necessary but not sufficient.</p>
+                </div>
+
+                <p>This is the key insight. Individual skills matter but can't fix structural problems. We need all three approaches working together.</p>
+
+                <h3>Your Role as Citizen (5 minutes)</h3>
+                
+                <p>The shift: from consumer ("protect yourself") to citizen ("maintain information quality for everyone").</p>
+
+                <p>Cover the five citizenship requirements briefly, then focus on the three concrete actions:</p>
+                <ol>
+                    <li>Pause-and-verify rule</li>
+                    <li>Support a credible local information source</li>
+                    <li>Practice gentle correction</li>
+                </ol>
+
+                <p>Connect back to authentic voice (7.4): democracy needs people who verify before sharing, contribute genuine perspective, value truth over engagement.</p>
+
+                <h3>Whole Class Synthesis (5 minutes)</h3>
+                
+                <p>Select 1-2 questions:</p>
+                <ol>
+                    <li>What's the most important thought you're taking from this chapter?</li>
+                    <li>What's one thing you might do differently?</li>
+                    <li>What can individuals solve? What requires collective action?</li>
+                    <li>What role can you play in maintaining information quality?</li>
+                </ol>
+
+                <h3>Field Journal and Looking Ahead (2 minutes)</h3>
+                
+                <p>Introduce field journal prompts and reflection questions. Preview Chapter 8: AI's future, speculative thinking, building good lives in a changing world.</p>
+
+                <div class="script-box">
+                    <div class="script-label">Closing</div>
+                    <p>"This chapter asked you to develop skills for navigating a complex information environment—and then to think about your responsibility to others, not just yourself. You're not just consumers of information. You're citizens. What you share, what you support, what you advocate for—it matters beyond your own experience. That's what it means to shift from consumer to citizen."</p>
+                </div>
+            </section>
+
+            <!-- ANSWER KEY SECTION -->
+            <section id="answer-key" class="section">
+                <h2>Reflection Questions: Guidance</h2>
+
+                <div class="answer-key">
+                    <h4>Reflection Questions Overview</h4>
+                    <p>Discussion Days use reflection questions rather than multiple choice. These require students to articulate understanding of democratic information challenges and their responsibilities as citizens.</p>
+                </div>
+
+                <h3>Reflection Question 1: Shared Reality</h3>
+                <p><strong>Prompt:</strong> The lesson argues that democracy requires not just individual access to good information, but "shared reality"—some common factual foundation for deliberation. Explain why this shared reality matters and describe one way that algorithmically personalized content specifically threatens it.</p>
+
+                <div class="example-box">
+                    <h4>Example Strong Response:</h4>
+                    <p>"Democracy assumes we can debate what to do about things we agree are happening. If we share a factual foundation, we can argue about values and policies—should we prioritize equality or liberty, spend more or less on a program. But when groups operate with incompatible 'facts,' we can't even have that conversation. We're not disagreeing about what to do; we're disagreeing about what's real. Algorithmically personalized content threatens this because it sends different information to different people based on their existing beliefs. Traditional propaganda told everyone the same lie—you could point to it and counter it. Personalized misinformation tells each person a different lie, one calibrated to what they already believe. This fragments shared reality into countless micro-realities. My false feed looks different from yours, so we can't even identify what we're disagreeing about."</p>
+                </div>
+
+                <p><strong>What strong responses include:</strong></p>
+                <ul>
+                    <li>Recognition that democratic deliberation assumes agreement on basic facts</li>
+                    <li>Understanding that "shared reality" enables disagreement about values, not just agreement</li>
+                    <li>Specific explanation of how algorithmic personalization differs from traditional propaganda</li>
+                    <li>Recognition of fragmentation—countless micro-realities rather than one or two narratives</li>
+                </ul>
+
+                <p><strong>What weaker responses miss:</strong></p>
+                <ul>
+                    <li>Treating "shared reality" as "everyone agrees" rather than a foundation for meaningful disagreement</li>
+                    <li>Describing personalization as just "filter bubbles" without explaining the targeting mechanism</li>
+                    <li>Missing why personalization makes misinformation harder to counter</li>
+                </ul>
+
+                <h3>Reflection Question 2: Approaches to Information Quality</h3>
+                <p><strong>Prompt:</strong> The lesson presents individual, platform, and systemic approaches to information quality. Choose one approach and explain both its strengths and its limitations. Why is no single approach sufficient?</p>
+
+                <div class="example-box">
+                    <h4>Example Strong Response:</h4>
+                    <p>"Individual approaches—media literacy, verification habits, being careful what you share—have real strengths. You control them. They help regardless of what others do. If I learn SIFT and lateral reading, I'm harder to fool even if nothing else changes. But individual approaches have serious limitations. Most people won't develop these skills. And even if I'm careful, I'm still navigating a system designed to amplify misinformation. I can protect myself but I can't fix the incentives that make platforms promote outrage, or fund local journalism, or change campaign finance rules. Individual skills put the burden on people to navigate a broken system rather than fixing the system. That's why no single approach is sufficient—individual skills matter but can't fix structural problems. We need platform changes and systemic solutions too."</p>
+                </div>
+
+                <p><strong>What strong responses include:</strong></p>
+                <ul>
+                    <li>Clear identification of one approach with specific examples</li>
+                    <li>Honest assessment of both strengths AND limitations</li>
+                    <li>Recognition that each approach addresses different parts of the problem</li>
+                    <li>Understanding why the approaches need to work together</li>
+                </ul>
+
+                <p><strong>What weaker responses miss:</strong></p>
+                <ul>
+                    <li>One-sided analysis (only strengths or only limitations)</li>
+                    <li>Vague limitations ("it's not perfect") rather than specific ones</li>
+                    <li>Missing the key insight: no single approach works because the problem is multi-layered</li>
+                </ul>
+
+                <h3>Reflection Question 3: Consumer to Citizen</h3>
+                <p><strong>Prompt:</strong> This chapter ends with a shift from "consumer" to "citizen"—from protecting yourself to taking responsibility for information quality as a shared resource. What does this shift require of you specifically? What's one concrete action you can take, and what makes it meaningful?</p>
+
+                <div class="example-box">
+                    <h4>Example Strong Response:</h4>
+                    <p>"The consumer frame is about protecting myself—don't get fooled, verify what I read. That matters, but it treats information quality as someone else's problem. The citizen frame says I'm part of the system. When I share something without checking, I'm not just risking being wrong—I'm potentially spreading misinformation to others. I'm a node in the amplification network. One concrete action I can take is the pause-and-verify rule: before sharing anything that triggers a strong emotional reaction, spend 60 seconds applying SIFT. This is meaningful because it addresses the exact moment when I'm most likely to spread misinformation—when I'm angry or excited and want to share immediately. Making that pause automatic turns me from a potential vector for misinformation into someone who slows it down. It's not just protecting me; it's protecting everyone downstream from my share."</p>
+                </div>
+
+                <p><strong>What strong responses include:</strong></p>
+                <ul>
+                    <li>Personal specificity—not generic "I'll be more careful"</li>
+                    <li>A concrete action tied to actual habits</li>
+                    <li>Explanation of why the action is meaningful beyond self-protection</li>
+                    <li>Understanding the relational dimension—responsibility to others</li>
+                </ul>
+
+                <p><strong>What weaker responses miss:</strong></p>
+                <ul>
+                    <li>Staying in "consumer" mode (only about protecting themselves)</li>
+                    <li>Vague commitments without specificity</li>
+                    <li>Missing the relational dimension—citizenship involves responsibility to others</li>
+                </ul>
+
+                <div class="tip-box">
+                    <h4>Note on Assessment</h4>
+                    <p>This is a capstone discussion. The goal is genuine reflection on civic responsibility, not "right answers." Accept honest responses even if students express uncertainty about the "citizen" frame, as long as they engage seriously with what it would require.</p>
+                </div>
+            </section>
+
+            <!-- CHALLENGES SECTION -->
+            <section id="challenges" class="section">
+                <h2>Potential Challenges</h2>
+
+                <h3>Challenge: Discussion becomes partisan</h3>
+                <p><strong>Response:</strong> Redirect to structure and incentives. "We're examining how systems work, not which party is right. The questions apply regardless of political perspective: Whose information reaches voters? How do incentives shape coverage? What trade-offs does each position accept?" Use the Fact/Value/Policy lens to separate what's happening from what matters from what should be done.</p>
+
+                <h3>Challenge: Students want your opinion on Citizens United</h3>
+                <p><strong>Response:</strong> "My job isn't to tell you what to think—it's to help you understand the trade-offs. Both positions accept costs. Those who support the decision accept that money may dominate discourse. Those who oppose it accept restrictions on political speech. What matters is that you understand what each position gives up." If pushed further: "I have views, but I don't think sharing them helps you think more clearly. What's your strongest argument for the side you're less sympathetic to?"</p>
+
+                <h3>Challenge: Students feel hopeless about systemic problems</h3>
+                <p><strong>Response:</strong> Acknowledge the scale of the problems, but redirect to agency. "Yes, you can't fix everything individually. But that doesn't mean nothing matters. The three concrete actions—pause-and-verify, support journalism, gentle correction—are things you control. And citizens advocating for better systems is how systemic change happens. Hopelessness is giving up before trying."</p>
+
+                <h3>Challenge: Students resist the "citizen" responsibility frame</h3>
+                <p><strong>Response:</strong> Take the concern seriously. "You're right that it's a big ask. No one appointed you guardian of information quality. But consider: when you share something false, you affect others whether you want to or not. The question isn't whether you're part of the information system—you are. The question is whether you'll be part of it thoughtfully or carelessly." Reflection Question 3 explicitly asks "Do you accept it?"—honest skepticism is acceptable if seriously engaged.</p>
+
+                <h3>Challenge: Students focus only on one type of misinformation source</h3>
+                <p><strong>Response:</strong> Broaden the frame. "Misinformation comes from profit-motivated actors, state actors, true believers, and chaos agents. It flows through platforms owned by various interests and reaches people across the political spectrum. If we only notice misinformation that targets 'the other side,' we're not actually developing critical skills—we're just reinforcing our own blind spots."</p>
+
+                <h3>Challenge: Running out of time</h3>
+                <p><strong>Response:</strong> Priorities in order: (1) Shared reality concept—the foundation for why this matters; (2) One tiered discussion—the core activity; (3) Individual vs. systemic framework—the "necessary but not sufficient" insight; (4) Consumer to citizen shift—the capstone reframe. If time is very short, assign journalism and campaign finance sections as reading and focus class time on discussion and synthesis.</p>
+            </section>
+
+            <!-- LOOKING AHEAD SECTION -->
+            <section id="looking-ahead" class="section">
+                <h2>Looking Ahead</h2>
+
+                <h3>Chapter 7 Complete</h3>
+                <p>This concludes Chapter 7: AI in Media. Students have progressed through:</p>
+                <ul>
+                    <li>Framework for AI capabilities and limitations (7.1)</li>
+                    <li>Detection skills—lyrics (7.2) and prose (7.3)</li>
+                    <li>Creation—AI as mirror, authentic voice (7.4)</li>
+                    <li>Misinformation ecosystem—why it exists (7.5)</li>
+                    <li>Verification techniques—SIFT, lateral reading (7.6)</li>
+                    <li>Democratic citizenship—consumer to citizen (7.7)</li>
+                </ul>
+
+                <h3>Bridge to Chapter 8</h3>
+                <div class="script-box">
+                    <div class="script-label">Preview</div>
+                    <p>"Chapter 8 turns to the future. Not predictions—no one knows exactly how AI will develop. But speculative thinking: What kinds of changes might we see? How do we think responsibly about uncertainty? And the biggest question: How do we build good lives in a world that's changing in ways we can't fully predict?"</p>
+                </div>
+
+                <h3>Key Takeaways to Reinforce</h3>
+                <ol>
+                    <li><strong>Democracy requires shared reality:</strong> Common factual foundation enables meaningful disagreement about values</li>
+                    <li><strong>Journalism serves democratic function:</strong> Investigating power, informing citizens, creating shared reality</li>
+                    <li><strong>Systems shape behavior:</strong> Ownership, funding, algorithms—incentives matter</li>
+                    <li><strong>Values in tension:</strong> Free expression vs. political equality; individual liberty vs. collective welfare</li>
+                    <li><strong>Media literacy is necessary but not sufficient:</strong> Individual skills can't fix structural problems</li>
+                    <li><strong>Consumer to citizen:</strong> Information quality is a shared resource requiring collective maintenance</li>
+                    <li><strong>Authentic voice matters:</strong> In a world of unlimited AI content, genuine human perspective is valuable</li>
+                </ol>
+
+                <h3>Chapter 7 Roadmap</h3>
+                <table>
+                    <tr>
+                        <th>Lesson</th>
+                        <th>Focus</th>
+                        <th>Type</th>
+                    </tr>
+                    <tr>
+                        <td>7.1</td>
+                        <td>AI in Media—capabilities and limitations framework</td>
+                        <td>Lesson Day</td>
+                    </tr>
+                    <tr>
+                        <td>7.2</td>
+                        <td>The Lyrics Lab—detecting AI through hollow vocabulary</td>
+                        <td>Lab Day</td>
+                    </tr>
+                    <tr>
+                        <td>7.3</td>
+                        <td>AI Writing vs. Human Writing—prose analysis</td>
+                        <td>Lab Day</td>
+                    </tr>
+                    <tr>
+                        <td>7.4</td>
+                        <td>Authentic Voice—AI as mirror, transformation</td>
+                        <td>Project Day</td>
+                    </tr>
+                    <tr>
+                        <td>7.5</td>
+                        <td>Misinformation in the AI Age—ecosystem</td>
+                        <td>Discussion Day</td>
+                    </tr>
+                    <tr>
+                        <td>7.6</td>
+                        <td>Tools for Truth—verification techniques</td>
+                        <td>Lab Day</td>
+                    </tr>
+                    <tr>
+                        <td>7.7</td>
+                        <td>Democracy and Information Quality—citizenship</td>
+                        <td>Discussion Day</td>
+                    </tr>
+                </table>
+            </section>
+
+        </div>
+    </div>
+</body>
+</html>
